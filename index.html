@@ -3482,7 +3482,7 @@
   qSR('[data-body]').addEventListener("click",e=>{ const b=e.target.closest("button[data-act]"); if(!b||b.disabled) return; const m=SEMI.byId(b.dataset.id); if(m) openSemi(m); });
 
   let semiId=null;
-  const rawOptions = sel => `<option value="">— เลือกวัตถุดิบ —</option>` + matItems().filter(m=>!m.semi).sort((a,b)=>natCmp(a.name,b.name)).map(m=>`<option value="${esc(m.id)}" ${m.id===sel?"selected":""}>${esc(m.name)} (${esc(m.unit)})</option>`).join("");
+  const rawOptions = sel => `<option value="">— เลือกวัตถุดิบ —</option>` + matItems().filter(m=>m.id!==semiId).sort((a,b)=>(!!a.semi-!!b.semi)||natCmp(a.name,b.name)).map(m=>`<option value="${esc(m.id)}" ${m.id===sel?"selected":""}>${esc(m.name)} (${esc(m.unit)})${m.semi?" • สำเร็จรูป":""}</option>`).join("");
   const smRow = r => { const m=r&&r.matId?MAT().byId(r.matId):null; return `<div class="rcp-row">
       <select data-rm>${rawOptions(r?r.matId:"")}</select>
       <input type="number" min="0" step="any" data-rq value="${r&&r.qty?esc(r.qty):""}" placeholder="จำนวน">
@@ -3518,6 +3518,9 @@
       if(seen.has(r.matId)){ err.textContent="มีวัตถุดิบซ้ำในสูตร"; return; }
       seen.add(r.matId); recipe.push({matId:r.matId, qty:r.qty}); }
     if(!recipe.length){ err.textContent="กรุณาเพิ่มวัตถุดิบอย่างน้อย 1 รายการ"; return; }
+    if(semiId){ // กันสูตรวนกลับมาใช้ตัวเอง เช่น A ใช้ B และ B ใช้ A
+      const seenC=new Set(), uses = id => { if(id===semiId) return true; if(seenC.has(id)) return false; seenC.add(id); const m=MAT().byId(id); return !!(m&&m.semi) && recipeOf(m).some(r=>uses(r.matId)); };
+      const bad=recipe.find(r=>uses(r.matId)); if(bad){ const m=MAT().byId(bad.matId); err.textContent=`ใช้ “${m?m.name:"รายการนี้"}” ไม่ได้ เพราะในสูตรของรายการนั้นใช้ “${name}” อยู่แล้ว (สูตรจะวนกัน)`; return; } }
     const prev=semiId?MAT().byId(semiId):null, now=Date.now();
     const data={ ...(prev?stripId(prev):{ qty:0, image:"", createdAt:now }), name, unit, semi:true, batchYield:round3(y), target:round3(tg), recipe, updatedAt:now };
     if(!prev || !(Number(prev.qty)>0)){ const tmp={...data}; const uc=semiUnitCost(tmp); if(uc>0){ data.cost=Math.round(uc*10000)/10000; data.avgCost=data.cost; } }
