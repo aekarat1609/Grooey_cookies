@@ -275,6 +275,29 @@
   .pd-q{display:inline-flex;align-items:center;gap:6px;justify-content:flex-end}
   .modal .pd-q input{width:96px;text-align:right}
   .pd-q span{min-width:52px;text-align:left}
+  .alt-q{font-size:11.5px;color:var(--muted);font-weight:400;line-height:1.3;white-space:nowrap}
+  .modal .u-sel,.u-sel{width:100px!important;min-width:100px!important;max-width:100px;padding:6px 4px!important;font-size:13px;height:auto;flex:none;box-sizing:border-box}
+  .it-top{display:flex;gap:14px;align-items:flex-end;margin-bottom:12px}
+  .it-top .img-pick{margin:0}
+  .it-sec{background:#FFF8F2;border:1px solid #FBE3D0;border-radius:12px;padding:10px 12px 8px;margin-bottom:12px}
+  .it-sec-h{font-weight:600;font-size:13.5px;color:var(--orange-d);margin-bottom:6px}
+  .it-row{display:grid;grid-template-columns:auto 1fr 1fr;gap:12px;align-items:end}
+  .it-row .field{margin-bottom:0}
+  .it-eq{display:grid;gap:4px}
+  .eq-h,.eq-b{display:grid;grid-template-columns:56px 92px 14px 64px 92px;gap:6px;align-items:center}
+  .eq-h span{font-size:12.5px;color:var(--muted);text-align:center;white-space:nowrap}
+  .eq-b input{width:100%!important;min-width:0;text-align:center;padding-left:4px!important;padding-right:4px!important}
+  .eq-sign{text-align:center;font-weight:700;color:var(--muted)}
+  .eq-one,.eq-ro{background:#F6F6F6!important;color:#555}
+  #itAltPrev{margin-top:8px}
+  .in-suf{display:flex;align-items:center;gap:6px}
+  .in-suf input{flex:1;min-width:0}
+  .in-suf span{color:var(--muted);font-size:13px;white-space:nowrap;max-width:80px;overflow:hidden;text-overflow:ellipsis}
+  @media (max-width:640px){ .it-row{grid-template-columns:1fr 1fr} .it-eq{grid-column:1/-1} .it-top{flex-direction:column;align-items:stretch} }
+  .nu{font-size:12.5px;color:var(--muted);font-weight:400}
+  .cnt2{display:inline-flex;align-items:center;gap:5px}
+  .cnt2 input.count-in{width:64px!important}
+  .cnt2 span{font-size:12.5px;color:var(--muted);white-space:nowrap}
   .up-step{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0}
   .up-file{display:flex;align-items:center;gap:10px;margin:4px 0 6px}
   .up-file label{cursor:pointer}
@@ -306,7 +329,10 @@
   @media (max-width:760px){ .bill-sum{grid-template-columns:1fr} }
   .sell-head{display:flex;gap:10px;font-size:12.5px;color:var(--muted);padding:0 0 4px;border-bottom:1px solid var(--line)}
   .sell-head span:first-child{flex:1}
-  .sell-head .sh-q{width:130px;text-align:center}.sell-head .sh-p{width:130px;text-align:center}.sell-head .sh-t{width:90px;text-align:right}
+  .sell-head .sh-q{width:196px;text-align:center}
+  #sellRows .sell-qty:not(.sell-price){width:196px;flex:none}
+  #sellRows .sell-qty:not(.sell-price) input{width:84px!important;flex:none}
+  #sellRows .sell-qty:not(.sell-price) > span{flex:1;min-width:0}.sell-head .sh-p{width:130px;text-align:center}.sell-head .sh-t{width:90px;text-align:right}
   .sell-row .sell-qty:not(.sell-price){width:130px}
   .sell-price{width:130px}.sell-price .muted{min-width:0}
   .sell-price input,.modal .field .sell-price input{width:100px}
@@ -362,7 +388,10 @@
   .po-mats .q{white-space:nowrap;color:var(--muted);text-align:right}
   th.po-mats-h{width:26%}
   .icon-btn.recipe{color:#9A5B1E;border-color:#EBD3B8}
-  .mv-q{width:158px;flex:none}
+  .mv-q{width:196px;min-width:196px;flex:none}
+  .modal .mv-q input,.mv-q input{width:84px!important;flex:none;min-width:0}
+  .mv-q .mv-u{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .sell-rows > *{flex:none}
   .mv-price{width:176px;flex:none}
   .mv-price > .muted:first-child{min-width:0}
   .mv-price input{width:80px!important}
@@ -847,7 +876,7 @@
 
 <!-- ===== Product sell ===== -->
 <div class="overlay" id="mSell">
-  <form class="modal" id="sellForm" style="max-width:720px" autocomplete="off">
+  <form class="modal" id="sellForm" style="max-width:780px" autocomplete="off">
     <div class="modal-h"><span id="sellTitle">บันทึกการขาย</span><button type="button" class="x" data-close>&times;</button></div>
     <div class="modal-b">
       <div class="sell-bill"><span class="muted">เลขบิล</span> <b id="sellBillNo">-</b></div>
@@ -866,29 +895,47 @@
 
 <!-- ===== Stock item add / edit (วัตถุดิบ / สินค้าสำเร็จรูป) ===== -->
 <div class="overlay" id="mItem">
-  <form class="modal" id="itForm" autocomplete="off">
+  <form class="modal" id="itForm" style="max-width:720px" autocomplete="off">
     <div class="modal-h"><span id="itTitle">เพิ่มรายการ</span><button type="button" class="x" data-close>&times;</button></div>
     <div class="modal-b">
-      <div class="img-pick">
-        <div class="img-prev" id="itPrev"></div>
-        <div style="display:grid;gap:6px">
-          <label class="btn" style="width:max-content">เลือกรูปภาพ<input type="file" id="itImg" accept="image/*" hidden></label>
-          <button type="button" class="btn" id="itRmImg" style="width:max-content">ลบรูป</button>
+      <div class="it-top">
+        <div class="img-pick">
+          <div class="img-prev" id="itPrev"></div>
+          <div style="display:grid;gap:6px">
+            <label class="btn sm" style="width:max-content">เลือกรูปภาพ<input type="file" id="itImg" accept="image/*" hidden></label>
+            <button type="button" class="btn sm" id="itRmImg" style="width:max-content">ลบรูป</button>
+          </div>
         </div>
+        <div class="field" style="flex:1;margin:0"><label><span class="req">*</span> ชื่อสินค้า</label><input type="text" id="itName" maxlength="120"></div>
       </div>
-      <div class="field"><label><span class="req">*</span> ชื่อสินค้า</label><input type="text" id="itName" maxlength="120"></div>
-      <div class="grid2">
-        <div class="field"><label><span class="req">*</span> หน่วยนับ</label><input type="text" id="itUnit" list="dlUnit" maxlength="30" placeholder="เช่น กิโลกรัม / กล่อง"></div>
-        <div class="field"><label><span class="req">*</span> <span id="itQtyLabel">จำนวน</span></label><input type="number" id="itQty" min="0" step="any" value="0"></div>
+      <div class="it-sec">
+        <div class="it-sec-h">หน่วยนับและจำนวน</div>
+        <div class="it-row">
+          <div class="it-eq">
+            <div class="eq-h"><span>หน่วยใหญ่</span><span>หน่วยนับใหญ่</span><span></span><span>หน่วยเล็ก</span><span>หน่วยนับเล็ก</span></div>
+            <div class="eq-b">
+              <input type="text" value="1" readonly tabindex="-1" class="eq-one">
+              <input type="text" id="itAltUnit" list="dlUnit" maxlength="30" placeholder="เช่น แผง">
+              <span class="eq-sign">=</span>
+              <input type="number" id="itAltQty" min="0" step="any" placeholder="30" class="eq-num">
+              <input type="text" id="itAltBase" readonly tabindex="-1" class="eq-ro" placeholder="หน่วยนับ">
+            </div>
+          </div>
+          <div class="field"><label><span class="req">*</span> <span id="itQtyLabel">จำนวน</span></label><input type="number" id="itQty" min="0" step="any" value="0"></div>
+          <div class="field"><label><span class="req">*</span> หน่วยนับ</label><input type="text" id="itUnit" list="dlUnit" maxlength="30" placeholder="เช่น ฟอง, กิโลกรัม"></div>
+        </div>
+        <div class="hint" id="itAltPrev"></div>
       </div>
       <div class="grid2" id="itLoc">
         <div class="field"><label><span class="req">*</span> สินค้าอยู่ตู้ที่</label><input type="text" id="itCab" list="dlItCab" maxlength="30" placeholder="เช่น A"></div>
         <div class="field"><label><span class="req">*</span> สินค้าอยู่ชั้นที่</label><input type="text" id="itShelf" list="dlItShelf" maxlength="30" placeholder="เช่น 1"></div>
       </div>
-      <div class="field" id="itPriceF"><label>ราคาขาย / ชิ้น (บาท) <span class="hint">ใช้เป็นราคาเริ่มต้นตอนขาย แก้ไขในบิลได้</span></label><input type="number" id="itPrice" min="0" step="any" placeholder="เช่น 119"></div>
-      <div class="field" id="itCostF"><label>ราคาเฉลี่ยต่อหน่วย (บาท) <span class="hint">อัปเดทอัตโนมัติเมื่อรับเข้าพร้อมราคา</span></label><input type="number" id="itCost" min="0" step="any" placeholder="เช่น 35"></div>
-      <div class="field"><label>จำนวนที่ควรมีในสต๊อก</label><input type="number" id="itTarget" min="0" step="any" value="0">
-        <div class="hint" id="itHint"></div></div>
+      <div class="grid2">
+        <div class="field" id="itPriceF"><label>ราคาขาย / <span class="it-u">หน่วย</span> (บาท)</label><input type="number" id="itPrice" min="0" step="any" placeholder="เช่น 119"><div class="hint">ใช้เป็นราคาเริ่มต้นตอนขาย แก้ไขในบิลได้</div></div>
+        <div class="field" id="itCostF"><label>ราคาเฉลี่ย / <span class="it-u">หน่วย</span> (บาท)</label><input type="number" id="itCost" min="0" step="any" placeholder="เช่น 35"><div class="hint">อัปเดทอัตโนมัติเมื่อรับเข้าพร้อมราคา</div></div>
+        <div class="field"><label>จำนวนที่ควรมีในสต๊อก <span class="hint">(<span id="itTgtU">หน่วยนับ</span>)</span></label><input type="number" id="itTarget" min="0" step="any" value="0"><div class="hint" id="itTgtConv"></div>
+          <div class="hint" id="itHint"></div></div>
+      </div>
       <div class="err" id="itErr"></div>
     </div>
     <div class="modal-f"><button type="button" class="btn" data-close>ยกเลิก</button><button type="submit" class="btn primary" id="itSave">บันทึก</button></div>
@@ -898,7 +945,7 @@
 
 <!-- ===== Stock move (in / out) ===== -->
 <div class="overlay" id="mMove">
-  <form class="modal" id="moveForm" style="max-width:640px;overflow:visible" autocomplete="off">
+  <form class="modal" id="moveForm" style="max-width:720px;overflow:visible" autocomplete="off">
     <div class="modal-h"><span id="moveTitle">รับเข้า</span><button type="button" class="x" data-close>&times;</button></div>
     <div class="modal-b">
       <div class="field" style="display:none"><label><span class="req">*</span> <span id="movePickLabel">สินค้า</span></label>
@@ -981,6 +1028,7 @@
         <div class="field"><label><span class="req">*</span> หน่วยนับ</label><input type="text" id="smUnit" maxlength="20" placeholder="เช่น กิโลกรัม, ถุง"></div>
         <div class="field"><label><span class="req">*</span> จำนวนที่ได้ต่อ 1 รอบ</label><input type="number" min="0" step="any" id="smYield" placeholder="เช่น 2"></div>
         <div class="field"><label>ควรมีอย่างน้อย</label><input type="number" min="0" step="any" id="smTarget" placeholder="0"></div>
+        <input type="hidden" id="smAltUnit"><input type="hidden" id="smAltQty">
       </div>
       <div class="field"><label><span class="req">*</span> ส่วนผสมต่อ 1 รอบ (วัตถุดิบ)</label><div id="smRows"></div>
         <button type="button" class="btn sm" id="smAdd" style="margin-top:6px">+ เพิ่มวัตถุดิบ</button></div>
@@ -1722,9 +1770,9 @@
     $("#sellRows").innerHTML = items.map(it=>{ const s=stats[it.id]||{sold:0};
       return `<div class="sell-row" data-sid="${esc(it.id)}">
         ${thumb(it.image, it.name)}
-        <div class="sell-main"><div class="pname">${esc(it.name)}</div><div class="muted">คงเหลือ ${fmtNum(it.qty)} ${esc(it.unit||"")} • ขายวันนี้ ${fmtNum(s.sold)}</div></div>
-        <div class="sell-qty"><input type="number" min="0" step="any" value="1" data-sq="${esc(it.id)}" aria-label="จำนวนที่ขาย ${esc(it.name)}"><span class="muted">${esc(it.unit||"")}</span></div>
-        <div class="sell-qty sell-price"><span class="muted">฿</span><input type="number" min="0" step="any" value="${Number(it.price)>0?Number(it.price):""}" placeholder="ราคา" data-sp="${esc(it.id)}" aria-label="ราคาขายต่อหน่วย ${esc(it.name)}"></div>
+        <div class="sell-main"><div class="pname">${esc(it.name)}</div><div class="muted">คงเหลือ ${fmtNum(it.qty)} ${esc(it.unit||"")}${hasAlt(it)?` (${esc(altOf(it,it.qty))})`:""} • ขายวันนี้ ${fmtNum(s.sold)}</div></div>
+        <div class="sell-qty"><input type="number" min="0" step="any" value="1" data-sq="${esc(it.id)}" aria-label="จำนวนที่ขาย ${esc(it.name)}">${unitSel(it,"data-su",it.id,hasAlt(it)?it.altUnit:it.unit)}</div>
+        <div class="sell-qty sell-price"><span class="muted">฿</span><input type="number" min="0" step="any" value="${Number(it.price)>0?Math.round(Number(it.price)*(hasAlt(it)?Number(it.altQty):1)*100)/100:""}" placeholder="ราคา" data-sp="${esc(it.id)}" aria-label="ราคาขายต่อหน่วย ${esc(it.name)}"></div>
         <div class="sell-line" data-sl="${esc(it.id)}">฿0</div>
       </div>`; }).join("");
     calcSell();
@@ -1738,13 +1786,17 @@
     $("#sellTotal").textContent=fmtBaht(tot);
   }
   $("#sellRows").addEventListener("input",calcSell);
+  $("#sellRows").addEventListener("change",e=>{ const u=e.target.closest("select[data-su]"); if(!u) return; const it=FG().byId(u.dataset.su); if(!it) return;
+    const pi=$(`#sellRows input[data-sp="${CSS.escape(it.id)}"]`), f0=Number(u.dataset.f||1), f1=ufac(it,u.value); u.dataset.f=f1;
+    if(pi && pi.value!=="") pi.value=Math.round(Number(pi.value)/f0*f1*100)/100; calcSell(); });
   $("#sellRows").addEventListener("keydown",e=>{
     if(e.key!=="Enter") return; const ins=[...$("#sellRows").querySelectorAll("input")]; const i=ins.indexOf(e.target);
     if(i>=0 && i<ins.length-1){ e.preventDefault(); ins[i+1].select(); }
   });
   $("#sellForm").addEventListener("submit",async e=>{
     e.preventDefault();
-    const rows=sellIds.map(id=>({it:FG().byId(id), n:round3($(`#sellRows input[data-sq="${CSS.escape(id)}"]`).value), pv:$(`#sellRows input[data-sp="${CSS.escape(id)}"]`).value})).filter(x=>x.it);
+    const rows=sellIds.map(id=>{ const it=FG().byId(id), k=CSS.escape(id), us=$(`#sellRows select[data-su="${k}"]`), u=us?us.value:(it&&it.unit), f=ufac(it,u), raw=round3($(`#sellRows input[data-sq="${k}"]`).value), pr=$(`#sellRows input[data-sp="${k}"]`).value;
+      return { it, n:round3(raw*f), raw, u, f, pv: pr==="" ? "" : String(Number(pr)/f) }; }).filter(x=>x.it);
     for(const {it,n,pv} of rows){
       if(!(n>0)){ $("#sellErr").textContent=`กรุณาระบุจำนวนที่ขายของ ${it.name}`; return; }
       if(pv===""||!(Number(pv)>=0)){ $("#sellErr").textContent=`กรุณาระบุราคาขายของ ${it.name}`; return; }
@@ -1754,9 +1806,9 @@
     try{
       const now=Date.now(), billId=newId("bill"), no=nextBillNo(), note=$("#sellNote").value.trim();
       const lines=[];
-      for(const {it,n,pv} of rows){
-        const mid=newId("sale"), up=Math.round(Number(pv)*100)/100;
-        await save("fgMoves", mid, { type:"out", sale:true, billId, billNo:no, itemId:it.id, name:it.name, unit:it.unit, qty:n, unitPrice:up, note:`บิล ${no}`, at:now });
+      for(const {it,n,pv,raw,u,f} of rows){
+        const mid=newId("sale"), up=Math.round(Number(pv)*10000)/10000;
+        await save("fgMoves", mid, { type:"out", sale:true, billId, billNo:no, itemId:it.id, name:it.name, unit:it.unit, qty:n, unitPrice:up, note:`บิล ${no}${f>1?` • ${fmtNum(raw)} ${u}`:""}`, at:now, ...(f>1?{inUnit:{qty:raw,unit:u,factor:f}}:{}) });
         await save("finished", it.id, {...stripId(it), qty:round3(round3(it.qty)-n), updatedAt:now});
         lines.push({ itemId:it.id, name:it.name, unit:it.unit||"", qty:n, unitPrice:up, moveId:mid });
       }
@@ -1922,7 +1974,10 @@
       <select data-perpage><option value="20">20/หน้า</option><option value="50">50/หน้า</option><option value="100">100/หน้า</option></select>
       <div class="pager" data-pager></div>
     </div>`;
-  const needCell = v => v===null ? '<span class="muted">-</span>' : v>0 ? `<span class="low">${fmtNum(v)}</span>` : '<span class="muted">0</span>';
+  const needCell = (v, m) => { if(v===null) return '<span class="muted">-</span>';
+    const big = m && hasAlt(m), n = big ? Math.round(v/Number(m.altQty)*100)/100 : v, u = m ? (big ? m.altUnit : (m.unit||"")) : "";
+    const ut = u ? ` <span class="nu">${esc(u)}</span>` : "";
+    return v>0 ? `<span class="low">${fmtNum(n)}</span>${ut}` : `<span class="muted">0</span>${ut}`; };
   const chip = v => `<span class="chip">${esc(v||"-")}</span>`;
 
   function makeModule(cfg){
@@ -1942,7 +1997,7 @@
 
     /* ----- ALL ----- */
     const uiA = { filter:{name:"",unit:"",cab:"",shelf:"",status:""}, page:1, perPage:20 };
-    const colsA = cfg.loc ? 11 : 10;
+    const colsA = cfg.loc ? 13 : 12;
     const secA = $(`#view-${cfg.views.all}`);
     secA.innerHTML = `
       <div class="content">
@@ -1961,6 +2016,8 @@
             <thead><tr>
               <th class="center" style="width:72px">รูป</th>
               <th>ชื่อสินค้า</th>
+              <th class="num">จำนวน <span class="sub">(หน่วยใหญ่)</span></th>
+              <th class="center">หน่วยใหญ่</th>
               <th class="num">${cfg.qtyLabel}</th>
               <th class="center">หน่วยนับ</th>
               ${cfg.loc ? '<th class="center">ตู้</th><th class="center">ชั้น</th>' : ''}
@@ -1999,10 +2056,12 @@
         : view.map(m=>`<tr>
             <td class="center">${thumb(m.image, m.name)}</td>
             <td class="pname pn2" style="min-width:120px">${pn(m.name)}</td>
+            <td class="num">${hasAlt(m)?fmtNum(Math.round((Number(m.qty)||0)/Number(m.altQty)*100)/100):'<span class="muted">-</span>'}</td>
+            <td class="center">${hasAlt(m)?`${chip(m.altUnit)}<div class="alt-q">= ${fmtNum(m.altQty)} ${esc(m.unit||"")}</div>`:'<span class="muted">-</span>'}</td>
             <td class="num">${fmtNum(m.qty)}</td>
             <td class="center">${chip(m.unit)}</td>
             ${cfg.loc ? `<td class="center">${chip(m.cabinet)}</td><td class="center">${chip(m.shelf)}</td>` : ''}
-            <td class="num">${needCell(need(m))}</td>
+            <td class="num">${needCell(need(m), m)}</td>
             ${cfg.key==="mat" ? `<td class="num">${avgCost(m)>0?`${fmtBaht(avgCost(m))} <span class="muted" style="font-size:12px">/ ${esc(m.unit||"")}</span>`:'<span class="muted">-</span>'}</td>` : `<td class="num">${Number(m.price)>0?`<b>${fmtBaht(m.price)}</b>`:'<span class="muted">-</span>'}</td>`}
             <td class="center">${badge(m)}</td>
             <td class="muted upd">${fmtDate(m.updatedAt)}</td>
@@ -2021,8 +2080,8 @@
     qA('[data-pager]').addEventListener("click",e=>{ const b=e.target.closest("button[data-p]"); if(!b||b.disabled) return; uiA.page=+b.dataset.p; renderA(); });
     qA('[data-add]').addEventListener("click",()=>openItem(mod, null));
     qA('[data-download]').addEventListener("click",()=>{
-      const head=["ชื่อสินค้า",cfg.qtyLabel,"หน่วยนับ"].concat(cfg.loc?["สินค้าอยู่ตู้ที่","สินค้าอยู่ชั้นที่"]:[]).concat(["จำนวนที่ควรมีในสต๊อก",cfg.needLabel]).concat(cfg.key==="mat"?["ราคาเฉลี่ยต่อหน่วย (บาท)"]:[]).concat(["สถานะ","เวลาอัปเดทล่าสุด"]);
-      const rows=filteredA().map(m=>[m.name,round3(m.qty),m.unit].concat(cfg.loc?[m.cabinet||"",m.shelf||""]:[]).concat([round3(m.target),need(m)]).concat(cfg.key==="mat"?[Math.round(avgCost(m)*100)/100]:[]).concat([ST[stOf(m)][1],fmtDate(m.updatedAt)]));
+      const head=["ชื่อสินค้า","จำนวน (หน่วยใหญ่)","หน่วยใหญ่","1 หน่วยใหญ่ = (หน่วยนับ)",cfg.qtyLabel,"หน่วยนับ"].concat(cfg.loc?["สินค้าอยู่ตู้ที่","สินค้าอยู่ชั้นที่"]:[]).concat(["จำนวนที่ควรมีในสต๊อก",cfg.needLabel]).concat(cfg.key==="mat"?["ราคาเฉลี่ยต่อหน่วย (บาท)"]:[]).concat(["สถานะ","เวลาอัปเดทล่าสุด"]);
+      const rows=filteredA().map(m=>[m.name, hasAlt(m)?Math.round((Number(m.qty)||0)/Number(m.altQty)*100)/100:"", m.altUnit||"", hasAlt(m)?round3(m.altQty):"", round3(m.qty), m.unit].concat(cfg.loc?[m.cabinet||"",m.shelf||""]:[]).concat([round3(m.target),need(m)]).concat(cfg.key==="mat"?[Math.round(avgCost(m)*100)/100]:[]).concat([ST[stOf(m)][1],fmtDate(m.updatedAt)]));
       downloadCsv(`${cfg.csv}_${todayStr()}.csv`, buildCsv(head, rows));
     });
     qA('[data-body]').addEventListener("click",e=>{
@@ -2112,7 +2171,7 @@
               <td class="num ${t.cls}">${t.sign}${fmtNum(mv.qty)}</td>
               <td class="center">${chip(mv.unit)}</td>
               ${cfg.loc ? `<td class="center">${chip(m?m.cabinet:"")}</td><td class="center">${chip(m?m.shelf:"")}</td>` : ''}
-              <td class="num">${needCell(m?need(m):null)}</td>
+              <td class="num">${needCell(m?need(m):null, m)}</td>
               <td class="note">${esc(mv.note||"")}</td>
               <td class="muted">${esc(moverOf(cfg.moves, mv)||"-")}</td>
               <td class="muted upd">${fmtDate(mv.at)}</td>
@@ -2179,9 +2238,9 @@
             <thead><tr>
               <th class="center" style="width:72px">รูป</th>
               <th>ชื่อสินค้า</th>
-              <th class="center">หน่วยนับ</th>
               ${cfg.loc ? '<th class="center">ตู้</th><th class="center">ชั้น</th>' : ''}
               <th class="num">จำนวนในระบบ</th>
+              <th class="center">หน่วยนับ</th>
               <th class="center" style="width:140px">จำนวนที่นับได้</th>
               <th class="num">ส่วนต่าง</th>
               <th class="center" style="width:130px">สถานะ</th>
@@ -2230,10 +2289,12 @@
           return `<tr data-id="${esc(m.id)}">
             <td class="center">${thumb(m.image, m.name)}</td>
             <td class="pname pn2" style="min-width:120px">${pn(m.name)}</td>
-            <td class="center">${chip(m.unit)}</td>
             ${cfg.loc ? `<td class="center">${chip(m.cabinet)}</td><td class="center">${chip(m.shelf)}</td>` : ''}
-            <td class="num">${fmtNum(sys)}</td>
-            <td class="center"><input type="number" class="count-in" min="0" step="any" data-count="${esc(m.id)}" value="${val===undefined?"":esc(val)}" placeholder="${fmtNum(sys)}" ${dis}></td>
+            <td class="num">${fmtNum(sys)}${hasAlt(m)?`<div class="alt-q">${esc(bigSmall(m,sys))}</div>`:""}</td>
+            <td class="center">${chip(m.unit)}${hasAlt(m)?`<div class="alt-q">1 ${esc(m.altUnit)} = ${fmtNum(m.altQty)} ${esc(m.unit||"")}</div>`:""}</td>
+            <td class="center">${hasAlt(m) ? (()=>{ const f=Number(m.altQty), bv=draftBig[m.id], sv=draftSm[m.id], pb=Math.floor(Math.max(0,sys)/f), ps=round3(Math.max(0,sys)-pb*f);
+                return `<div class="cnt2"><input type="number" class="count-in cnt-b" min="0" step="any" data-cb="${esc(m.id)}" value="${bv===undefined?"":esc(bv)}" placeholder="${fmtNum(pb)}" ${dis}><span>${esc(m.altUnit)}</span><input type="number" class="count-in cnt-s" min="0" step="any" data-cs="${esc(m.id)}" value="${sv===undefined?"":esc(sv)}" placeholder="${fmtNum(ps)}" ${dis}><span>${esc(m.unit||"")}</span></div>`; })()
+              : `<input type="number" class="count-in" min="0" step="any" data-count="${esc(m.id)}" value="${val===undefined?"":esc(val)}" placeholder="${fmtNum(sys)}" ${dis}>`}</td>
             <td class="num" data-diff>${diffHtml(sys, val)}</td>
             <td class="center">${countedToday(m)?'<span class="badge ok">ตรวจนับแล้ว</span>':'<span class="badge lowb">ยังไม่ตรวจนับ</span>'}</td>
             <td class="muted upd">${m.countedAt ? fmtDate(m.countedAt) : "-"}</td>
@@ -2250,24 +2311,30 @@
         await save(cfg.moves, newId("cnt"), { type:"count", itemId:m.id, name:m.name, unit:m.unit, qty:Math.abs(diff), diff, before:sys, after:counted, note:"ตรวจนับสต๊อก", at:now, by:u?(u.name||u.username||""):"", semi:!!m.semi }); }
       let who=""; try{ const u=currentUser(); who = u ? (u.name||u.username||"") : (state.isOwner||!state.db ? "เจ้าของร้าน" : ""); }catch(e){}
       await save(cfg.items, m.id, {...stripId(m), qty:counted, countedAt:now, countedQty:counted, countedBy:who, updatedAt:now});
-      delete draft[m.id];
+      delete draft[m.id]; delete draftBig[m.id]; delete draftSm[m.id];
     }
+    const draftBig={}, draftSm={};
     const readDraft = id => { const v=draft[id]; if(v===undefined||v==="") return null; const n=round3(v); return (isFinite(n)&&n>=0)?n:NaN; };
     qC('[data-body]').addEventListener("input",e=>{
+      const b2=e.target.closest("input[data-cb],input[data-cs]");
+      if(b2){ const id=b2.dataset.cb||b2.dataset.cs, m=byId(id); if(!m) return; const tr=b2.closest("tr");
+        const bi=tr.querySelector("input[data-cb]"), si=tr.querySelector("input[data-cs]"); draftBig[id]=bi.value; draftSm[id]=si.value;
+        if(bi.value===""&&si.value==="") delete draft[id]; else draft[id]=String(round3((Number(bi.value)||0)*Number(m.altQty)+(Number(si.value)||0)));
+        tr.querySelector("[data-diff]").innerHTML=diffHtml(round3(m.qty), draft[id]); return; }
       const inp=e.target.closest("input[data-count]"); if(!inp) return;
       draft[inp.dataset.count]=inp.value;
       const m=byId(inp.dataset.count); if(!m) return;
       inp.closest("tr").querySelector("[data-diff]").innerHTML=diffHtml(round3(m.qty), inp.value);
     });
     qC('[data-body]').addEventListener("keydown",e=>{
-      if(e.key!=="Enter") return; const inp=e.target.closest("input[data-count]"); if(!inp) return;
-      e.preventDefault(); const next=[...secC.querySelectorAll("input[data-count]")]; const i=next.indexOf(inp); if(next[i+1]) next[i+1].focus();
+      if(e.key!=="Enter") return; const inp=e.target.closest("input.count-in"); if(!inp) return;
+      e.preventDefault(); const next=[...secC.querySelectorAll("input.count-in")]; const i=next.indexOf(inp); if(next[i+1]) next[i+1].focus();
     });
     qC('[data-body]').addEventListener("click",async e=>{
       const b=e.target.closest("button[data-act=savecount]"); if(!b) return;
       const m=byId(b.dataset.id); if(!m) return;
       const n=readDraft(m.id);
-      if(n===null){ toast("กรุณากรอกจำนวนที่นับได้ก่อน"); secC.querySelector(`input[data-count="${CSS.escape(m.id)}"]`)?.focus(); return; }
+      if(n===null){ toast("กรุณากรอกจำนวนที่นับได้ก่อน"); (secC.querySelector(`input[data-count="${CSS.escape(m.id)}"]`)||secC.querySelector(`input[data-cb="${CSS.escape(m.id)}"]`))?.focus(); return; }
       if(Number.isNaN(n)){ toast("จำนวนที่นับได้ต้องเป็นตัวเลขตั้งแต่ 0 ขึ้นไป"); return; }
       b.disabled=true;
       try{ await saveCount(m, n); toast(`บันทึกผลตรวจนับ ${m.name} แล้ว`); renderC(); }
@@ -2321,7 +2388,8 @@
     $("#itPrice").value = m && Number(m.price)>0 ? Number(m.price) : "";
     $("#itCost").value = m && avgCost(m) ? Math.round(avgCost(m)*100)/100 : "";
     $("#itName").value = m ? m.name : ""; $("#itUnit").value = m ? (m.unit||"") : "";
-    $("#itQty").value = m ? round3(m.qty) : 0; $("#itTarget").value = m ? round3(m.target) : 0;
+    $("#itQty").value = m ? round3(m.qty) : 0; $("#itTarget").value = m ? (hasAlt(m) ? round3((Number(m.target)||0)/Number(m.altQty)) : round3(m.target)) : 0;
+    $("#itAltUnit").value = m&&m.altUnit ? m.altUnit : ""; $("#itAltQty").value = m&&Number(m.altQty)>0 ? round3(m.altQty) : ""; $("#itAltBase").value = (m&&m.unit) || ""; setTimeout(itAltPrev,0);
     $("#itCab").value = m ? (m.cabinet||"") : ""; $("#itShelf").value = m ? (m.shelf||"") : "";
     const all=mod.items();
     $("#dlItCab").innerHTML=[...new Set(all.map(x=>x.cabinet).filter(Boolean))].sort(natCmp).map(v=>`<option value="${esc(v)}">`).join("");
@@ -2329,6 +2397,12 @@
     $("#itImg").value=""; $("#itErr").textContent=""; setPrev($("#itPrev"),itemCtx.img); open("#mItem"); setTimeout(()=>$("#itName").focus(),50);
   }
   $("#itRmImg").addEventListener("click",()=>{ itemCtx.img=""; setPrev($("#itPrev"),""); });
+  function itAltPrev(){ const u=$("#itUnit").value.trim()||"หน่วยนับ", au=$("#itAltUnit").value.trim(), aq=Number($("#itAltQty").value), q=Number($("#itQty").value)||0;
+    $("#itAltBase").value=$("#itUnit").value.trim(); $("#mItem").querySelectorAll(".it-u").forEach(el=>el.textContent=u);
+    const big = au && aq>0, tg=Number($("#itTarget").value)||0; $("#itTgtU").textContent = big ? au : u;
+    $("#itTgtConv").textContent = big ? `= ${fmtNum(round3(tg*aq))} ${u} (กรอกเป็น${au})` : "";
+    $("#itAltPrev").textContent = au && aq>0 ? `1 ${au} = ${fmtNum(aq)} ${u} • ${$("#itQtyLabel").textContent} ${fmtNum(q)} ${u} ≈ ${fmtNum(Math.round(q/aq*100)/100)} ${au}` : "ถ้าซื้อหรือขายเป็นหน่วยใหญ่ (เช่น 1 แผง = 30 ฟอง) ให้กรอกหน่วยใหญ่ แล้วตอนรับเข้า/ขายจะเลือกหน่วยได้"; }
+  ["#itUnit","#itAltUnit","#itAltQty","#itQty","#itTarget"].forEach(sel=>$(sel).addEventListener("input",itAltPrev));
   $("#itImg").addEventListener("change",e=>{ const f=e.target.files[0]; if(f) readImage(f, d=>{ itemCtx.img=d; setPrev($("#itPrev"),d); }, ()=>$("#itErr").textContent="อ่านไฟล์รูปไม่ได้"); });
   $("#itForm").addEventListener("submit",async e=>{
     e.preventDefault();
@@ -2339,10 +2413,16 @@
     if(!name||!unit){ $("#itErr").textContent="กรุณากรอกชื่อสินค้าและหน่วยนับ"; return; }
     if(c.loc && (!cab||!shelf)){ $("#itErr").textContent="กรุณากรอกตู้และชั้นที่เก็บสินค้า"; return; }
     if(!isFinite(qty)||qty<0||!isFinite(target)||target<0){ $("#itErr").textContent="จำนวนต้องเป็นตัวเลขตั้งแต่ 0 ขึ้นไป"; return; }
+    const altU=$("#itAltUnit").value.trim(), altQ=Number($("#itAltQty").value);
+    if(altU && !(altQ>0)){ $("#itErr").textContent=`กรุณาระบุว่า 1 ${altU} มีกี่ ${unit}`; return; }
+    if(!altU && $("#itAltQty").value!==""){ $("#itErr").textContent="กรุณาระบุชื่อหน่วยใหญ่"; return; }
+    if(altU && altU===unit){ $("#itErr").textContent="หน่วยใหญ่ต้องไม่ซ้ำกับหน่วยนับ"; return; }
     const prev = itemCtx.id ? mod.byId(itemCtx.id) : null;
     const data={ ...(prev?stripId(prev):{}), name, unit, qty:round3(qty), target:round3(target), image:itemCtx.img||"",
       createdAt: prev ? (prev.createdAt||Date.now()) : Date.now(), updatedAt: Date.now() };
     if(c.loc){ data.cabinet=cab; data.shelf=shelf; }
+    data.altUnit = altU; data.altQty = altU ? round3(altQ) : 0;
+    if(altU && altQ>0) data.target = round3(target*altQ);
     if(c.key==="fg"){ const pv=$("#itPrice").value; if(pv!=="" && (!isFinite(Number(pv))||Number(pv)<0)){ $("#itErr").textContent="ราคาขายต้องเป็นตัวเลขตั้งแต่ 0 ขึ้นไป"; return; } data.price = pv==="" ? 0 : Math.round(Number(pv)*100)/100; }
     if(c.key==="mat"){ const cv=$("#itCost").value; if(cv!=="" && (!isFinite(Number(cv))||Number(cv)<0)){ $("#itErr").textContent="ราคาต่อหน่วยต้องเป็นตัวเลขตั้งแต่ 0 ขึ้นไป"; return; } data.cost = cv===""?0:round3(cv); const prevShown = prev && avgCost(prev) ? Math.round(avgCost(prev)*100)/100 : ""; if(String(prevShown)!==String(cv)) data.avgCost = data.cost; }
     const btn=$("#itSave"); btn.disabled=true;
@@ -2392,9 +2472,9 @@
         const loc = c.loc ? ` • ตู้ ${esc(m.cabinet||"-")} ชั้น ${esc(m.shelf||"-")}` : "";
         return `<div class="sell-row">
           ${thumb(m.image, m.name)}
-          <div class="sell-main"><div class="pname">${esc(m.name)}</div><div class="muted">คงเหลือ ${fmtNum(m.qty)} ${esc(m.unit||"")} • ${c.needShort} ${fmtNum(mod.need(m))}${loc}</div></div>
-          <div class="sell-qty mv-q"><input type="number" min="0" step="any" value="${esc(moveQty[id] ?? "")}" data-mq="${esc(id)}" aria-label="จำนวน ${esc(m.name)}"><span class="muted mv-u">${esc(m.unit||"")}</span></div>
-          ${withPrice ? `<div class="sell-qty mv-price"><span class="muted">฿</span><input type="number" min="0" step="any" value="${esc(movePrice[id] ?? "")}" data-mp="${esc(id)}" placeholder="ราคา" aria-label="ราคาต่อหน่วย ${esc(m.name)}"><span class="muted mv-u">/${esc(m.unit||"")}</span></div>` : ""}
+          <div class="sell-main"><div class="pname">${esc(m.name)}</div><div class="muted">คงเหลือ ${fmtNum(m.qty)} ${esc(m.unit||"")}${hasAlt(m)?` (${esc(altOf(m,m.qty))})`:""} • ${c.needShort} ${fmtNum(mod.need(m))}${loc}${hasAlt(m)?` • ${esc(altDef(m))}`:""}</div></div>
+          <div class="sell-qty mv-q"><input type="number" min="0" step="any" value="${esc(moveQty[id] ?? "")}" data-mq="${esc(id)}" aria-label="จำนวน ${esc(m.name)}">${unitSel(m,"data-mu",id,moveUnit[id])}</div>
+          ${withPrice ? `<div class="sell-qty mv-price"><span class="muted">฿</span><input type="number" min="0" step="any" value="${esc(movePrice[id] ?? "")}" data-mp="${esc(id)}" placeholder="ราคา" aria-label="ราคาต่อหน่วย ${esc(m.name)}"><span class="muted mv-u">/${esc(moveUnit[id]||m.unit||"")}</span></div>` : ""}
           <button type="button" class="icon-btn del" data-unpick="${esc(id)}" title="เอาออก" style="width:28px;height:28px">&times;</button>
         </div>`; }).join("");
     $("#moveQtyHead").textContent = $("#moveQtyHead").dataset.base + (withPrice ? " และราคาที่ซื้อต่อหน่วย (ใช้คำนวณราคาเฉลี่ย)" : "");
@@ -2405,7 +2485,9 @@
     const it=moveCtx.mod.byId(id); if(!it || !canMove(it)) return;
     const i=moveSel.indexOf(id);
     if(i>=0) moveSel.splice(i,1);
-    else { moveSel.push(id); if(movePrice[id]===undefined && avgCost(it)>0) movePrice[id]=Math.round(avgCost(it)*100)/100; if(moveQty[id]===undefined) moveQty[id] = moveCtx.type==="in" && moveCtx.mod.need(it)>0 ? moveCtx.mod.need(it) : 1; }
+    else { moveSel.push(id); const big=hasAlt(it), f=big?Number(it.altQty):1; if(big && moveUnit[id]===undefined) moveUnit[id]=it.altUnit;
+      if(movePrice[id]===undefined && avgCost(it)>0) movePrice[id]=Math.round(avgCost(it)*f*100)/100;
+      if(moveQty[id]===undefined){ const nd=moveCtx.mod.need(it); moveQty[id] = moveCtx.type==="in" && nd>0 ? (big ? Math.ceil(nd/f) : nd) : 1; } }
     renderMoveRows(); if($("#moveMs").classList.contains("open")) renderMoveList();
   }
   const openMoveList = () => { $("#moveMs").classList.add("open"); renderMoveList(); };
@@ -2417,7 +2499,7 @@
     $("#moveTitle").textContent=`บันทึก${t.title}`;
     $("#moveQtyHead").textContent=(type==="out"&&c.outQty)?c.outQty:(type==="in"&&c.inQty)?c.inQty:`จำนวนที่${t.title}`;
     $("#moveQtyHead").dataset.base=$("#moveQtyHead").textContent;
-    Object.keys(movePrice).forEach(k=>delete movePrice[k]);
+    Object.keys(movePrice).forEach(k=>delete movePrice[k]); Object.keys(moveUnit).forEach(k=>delete moveUnit[k]);
     $("#movePickLabel").textContent=c.pick; $("#moveNote").placeholder=c.notePh;
     $("#moveSearch").placeholder=`พิมพ์ค้นหา${c.pick} (เลือกได้หลายรายการ)`;
     $("#moveSearch").value=""; $("#moveNote").value=""; $("#moveErr").textContent="";
@@ -2441,7 +2523,11 @@
   $("#mMove").addEventListener("click",e=>{ const b=e.target.closest("[data-unpick]"); if(b) toggleMove(b.dataset.unpick); });
   $("#moveBox").addEventListener("click",e=>{ if(!e.target.closest("[data-unpick]")) $("#moveSearch").focus(); });
   document.addEventListener("mousedown",e=>{ if(!e.target.closest("#moveMs")) closeMoveList(); }, true);
-  const movePrice = {};
+  const movePrice = {}, moveUnit = {};
+  $("#moveRows").addEventListener("change",e=>{ const u=e.target.closest("select[data-mu]"); if(!u) return; const id=u.dataset.mu, m=moveCtx.mod.byId(id); if(!m) return;
+    const f0=ufac(m,moveUnit[id]||m.unit), f1=ufac(m,u.value); moveUnit[id]=u.value;
+    if(movePrice[id]!==undefined && movePrice[id]!=="") movePrice[id]=Math.round(Number(movePrice[id])/f0*f1*100)/100;
+    renderMoveRows(); });
   $("#moveRows").addEventListener("input",e=>{ const i=e.target.closest("input[data-mq]"); if(i) moveQty[i.dataset.mq]=i.value; const p=e.target.closest("input[data-mp]"); if(p) movePrice[p.dataset.mp]=p.value; });
   $("#moveRows").addEventListener("keydown",e=>{
     if(e.key!=="Enter") return; const ins=[...$("#moveRows").querySelectorAll("input")]; const i=ins.indexOf(e.target);
@@ -2451,28 +2537,29 @@
     e.preventDefault();
     const {mod,type}=moveCtx, c=mod.cfg;
     if(!moveSel.length){ $("#moveErr").textContent=`กรุณาเลือก${c.pick}`; return; }
-    const rows=moveSel.map(id=>({m:mod.byId(id), n:round3(moveQty[id])})).filter(x=>x.m);
+    const rows=moveSel.map(id=>{ const m=mod.byId(id), u=(m&&moveUnit[id])||(m&&m.unit), f=ufac(m,u), raw=round3(moveQty[id]); return { m, n:round3(raw*f), raw, u, f }; }).filter(x=>x.m);
     for(const {m,n} of rows){
       if(!(n>0)){ $("#moveErr").textContent=`กรุณาระบุจำนวนของ ${m.name}`; return; }
       if(type==="out" && n>round3(m.qty)){ $("#moveErr").textContent=`${m.name} คงเหลือไม่พอ (เหลือ ${fmtNum(m.qty)} ${m.unit})`; return; }
-      const pv=movePrice[m.id]; if(pv!==undefined && pv!=="" && !(Number(pv)>=0)){ $("#moveErr").textContent=`ราคาของ ${m.name} ต้องเป็นตัวเลขตั้งแต่ 0 ขึ้นไป`; return; }
+      const pv=movePrice[m.id]; if(pv!==undefined && pv!=="" && !(Number(pv)>=0) ){ $("#moveErr").textContent=`ราคาของ ${m.name} ต้องเป็นตัวเลขตั้งแต่ 0 ขึ้นไป`; return; }
     }
     const note=$("#moveNote").value.trim();
     const btn=$("#moveSave"); btn.disabled=true;
     try{
-      for(const {m,n} of rows){
+      for(const {m,n,raw,u,f} of rows){
         const now=Date.now(), cur=round3(m.qty), newQty=round3(type==="in"? cur+n : cur-n);
         const pv=movePrice[m.id], hasP = c.key==="mat" && type==="in" && pv!==undefined && pv!=="";
-        const mvDoc={ type, itemId:m.id, name:m.name, unit:m.unit, qty:n, note, at:now };
+        const mvDoc={ type, itemId:m.id, name:m.name, unit:m.unit, qty:n, note: f>1 ? `${note?note+" • ":""}${fmtNum(raw)} ${u}` : note, at:now };
+        if(f>1) mvDoc.inUnit={ qty:raw, unit:u, factor:f };
         const upd={...stripId(m), qty:newQty, updatedAt:now};
-        if(hasP){ const price=Number(pv); mvDoc.unitPrice=price;
+        if(hasP){ const price=Math.round(Number(pv)/f*10000)/10000; mvDoc.unitPrice=price;
           const base=Math.max(0,cur), avg = base>0 && avgCost(m)>0 ? (base*avgCost(m)+n*price)/(base+n) : price;
           upd.avgCost=Math.round(avg*10000)/10000; upd.cost=upd.avgCost; }
         await save(c.moves, newId("mv"), mvDoc);
         await save(c.items, m.id, upd);
       }
       close("#mMove");
-      toast(rows.length>1 ? `บันทึก${moveCtx.title} ${rows.length} รายการแล้ว` : `บันทึก${moveCtx.title} ${fmtNum(rows[0].n)} ${rows[0].m.unit} แล้ว`);
+      toast(rows.length>1 ? `บันทึก${moveCtx.title} ${rows.length} รายการแล้ว` : `บันทึก${moveCtx.title} ${fmtNum(rows[0].raw)} ${rows[0].u}${rows[0].f>1?` (${fmtNum(rows[0].n)} ${rows[0].m.unit})`:""} แล้ว`);
     }catch(err){ $("#moveErr").textContent=errMsg(err); }
     finally{ btn.disabled=false; }
   });
@@ -3495,7 +3582,7 @@
   function openSemi(m){
     semiId=m?m.id:null;
     $("#smTitle").textContent = m ? `แก้ไขสูตร — ${m.name}` : "เพิ่มวัตถุดิบสำเร็จรูป";
-    $("#smName").value=m?m.name:""; $("#smUnit").value=m?m.unit||"":""; $("#smYield").value=m&&m.batchYield?m.batchYield:""; $("#smTarget").value=m&&m.target?m.target:"";
+    $("#smName").value=m?m.name:""; $("#smUnit").value=m?m.unit||"":""; $("#smYield").value=m&&m.batchYield?m.batchYield:""; $("#smTarget").value=m&&m.target?m.target:""; $("#smAltUnit").value=""; $("#smAltQty").value="";
     const rec=m?recipeOf(m):[]; $("#smRows").innerHTML=(rec.length?rec:[null]).map(smRow).join("");
     $("#smErr").textContent=""; smCost(); open("#mSemi"); setTimeout(()=>$("#smName").focus(),50);
   }
@@ -3511,6 +3598,10 @@
     const nk=v=>String(v||"").trim().toLowerCase().replace(/\s+/g," "); if(matItems().some(m=>m.id!==semiId && nk(m.name)===nk(name))){ err.textContent="มีวัตถุดิบชื่อนี้อยู่แล้ว"; return; }
     if(!(y>0)){ err.textContent="กรุณาระบุจำนวนที่ได้ต่อ 1 รอบ"; return; }
     if(!isFinite(tg)||tg<0){ err.textContent="ควรมีอย่างน้อย ต้องเป็นตัวเลขตั้งแต่ 0 ขึ้นไป"; return; }
+    const altU=$("#smAltUnit").value.trim(), altQ=Number($("#smAltQty").value);
+    if(altU && !(altQ>0)){ err.textContent=`กรุณาระบุว่า 1 ${altU} มีกี่ ${unit}`; return; }
+    if(!altU && $("#smAltQty").value!==""){ err.textContent="กรุณาระบุชื่อหน่วยใหญ่"; return; }
+    if(altU && altU===unit){ err.textContent="หน่วยใหญ่ต้องไม่ซ้ำกับหน่วยนับ"; return; }
     const recipe=[], seen=new Set();
     for(const r of smReadRows()){ if(!r.matId && !r.raw) continue;
       if(!r.matId){ err.textContent="กรุณาเลือกวัตถุดิบให้ครบทุกแถว"; return; }
@@ -3522,7 +3613,7 @@
       const seenC=new Set(), uses = id => { if(id===semiId) return true; if(seenC.has(id)) return false; seenC.add(id); const m=MAT().byId(id); return !!(m&&m.semi) && recipeOf(m).some(r=>uses(r.matId)); };
       const bad=recipe.find(r=>uses(r.matId)); if(bad){ const m=MAT().byId(bad.matId); err.textContent=`ใช้ “${m?m.name:"รายการนี้"}” ไม่ได้ เพราะในสูตรของรายการนั้นใช้ “${name}” อยู่แล้ว (สูตรจะวนกัน)`; return; } }
     const prev=semiId?MAT().byId(semiId):null, now=Date.now();
-    const data={ ...(prev?stripId(prev):{ qty:0, image:"", createdAt:now }), name, unit, semi:true, batchYield:round3(y), target:round3(tg), recipe, updatedAt:now };
+    const data={ ...(prev?stripId(prev):{ qty:0, image:"", createdAt:now }), name, unit, semi:true, batchYield:round3(y), target:round3(tg), recipe, altUnit:"", altQty:0, updatedAt:now };
     if(!prev || !(Number(prev.qty)>0)){ const tmp={...data}; const uc=semiUnitCost(tmp); if(uc>0){ data.cost=Math.round(uc*10000)/10000; data.avgCost=data.cost; } }
     const btn=$("#smSave"); btn.disabled=true;
     try{ await save("materials", semiId||newId("mat"), data); close("#mSemi"); toast(prev?"บันทึกสูตรแล้ว":`เพิ่ม ${name} แล้ว`); }
@@ -3578,7 +3669,7 @@
           <td class="num"><b>${fmtNum(m.qty)}</b></td>
           <td class="center"><span class="chip">${u}</span></td>
           <td class="num">${fmtNum(m.target||0)}</td>
-          <td class="num ${need>0?"low":""}">${need>0?fmtNum(need):"0"}</td>
+          <td class="num">${needCell(need, m)}</td>
           <td class="num">${m.batchYield?`${fmtNum(m.batchYield)} ${u}`:"-"}</td>
           <td class="num">${ac?`${baht(ac)} <span class="muted">/ ${u}</span>`:"-"}</td>
           <td class="center"><span class="badge ${SL_ST[st][0]}">${SL_ST[st][1]}</span></td>
@@ -3974,6 +4065,15 @@
   const currentRole = () => { const u=currentUser(); if(u) return roleById(u.roleId) || roleById("role-sales");
     if(state.isOwner || !state.db) return roleById("role-owner") || DEFAULT_ROLES[0];
     return roleById("role-sales") || DEFAULT_ROLES[2]; };
+  /* หน่วยใหญ่ (ลักษณนาม): 1 altUnit = altQty หน่วยหลัก */
+  const hasAlt = m => !!(m && !m.semi && m.altUnit && Number(m.altQty)>0);
+  const ufac = (m,u) => hasAlt(m) && u===m.altUnit ? Number(m.altQty) : 1;
+  const altOf = (m,q) => { if(!hasAlt(m)) return ""; const a=(Number(q)||0)/Number(m.altQty); return `≈ ${fmtNum(Math.round(a*100)/100)} ${m.altUnit}`; };
+  const altDef = m => hasAlt(m) ? `1 ${m.altUnit} = ${fmtNum(m.altQty)} ${m.unit||""}` : "";
+  const unitSel = (m, attr, id, cur) => hasAlt(m)
+    ? `<select class="u-sel" ${attr}="${esc(id)}" data-f="${cur===m.altUnit?m.altQty:1}" title="${esc(altDef(m))}"><option value="${esc(m.altUnit)}" ${cur===m.altUnit?"selected":""}>${esc(m.altUnit)} (${fmtNum(m.altQty)})</option><option value="${esc(m.unit||"")}" ${cur!==m.altUnit?"selected":""}>${esc(m.unit||"")}</option></select>`
+    : `<span class="muted mv-u">${esc(m.unit||"")}</span>`;
+  const bigSmall = (m,q) => { if(!hasAlt(m)) return ""; const f=Number(m.altQty), v=Math.max(0,Number(q)||0), b=Math.floor(v/f), r=round3(v-b*f); return `= ${fmtNum(b)} ${m.altUnit}${r?` ${fmtNum(r)} ${m.unit||""}`:""}`; };
   const permOf = v => { const r=currentRole(); if(!r) return P(1,1,1); if(r.id==="role-owner") return P(1,1,1); const PFB=PERM_FB; const p=(r.perms||{})[v] || (PFB[v] ? (r.perms||{})[PFB[v]] : null); return p ? {v:!!p.v, e:!!p.v&&!!p.e, d:!!p.v&&!!p.d} : P(0,0,0); };
   /* ----- สิทธิ์รายปุ่ม: กำหนดได้ว่าแต่ละบทบาทเห็นปุ่มไหนในแต่ละเมนู (ไม่ได้ตั้ง = ใช้ได้) ----- */
   const B_ADD=["add","เพิ่มรายการ","[data-add]"], B_DL=["download","ดาวน์โหลด","[data-download]"];
