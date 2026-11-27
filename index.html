@@ -932,7 +932,7 @@
       </div>
       <div class="grid2">
         <div class="field" id="itPriceF"><label>ราคาขาย / <span class="it-u">หน่วย</span> (บาท)</label><input type="number" id="itPrice" min="0" step="any" placeholder="เช่น 119"><div class="hint">ใช้เป็นราคาเริ่มต้นตอนขาย แก้ไขในบิลได้</div></div>
-        <div class="field" id="itCostF"><label>ราคาเฉลี่ย / <span class="it-u">หน่วย</span> (บาท)</label><input type="number" id="itCost" min="0" step="any" placeholder="เช่น 35"><div class="hint">อัปเดทอัตโนมัติเมื่อรับเข้าพร้อมราคา</div></div>
+        <div class="field" id="itCostF"><label>ราคาเฉลี่ย / <span id="itCostU">หน่วย</span> (บาท)</label><input type="number" id="itCost" min="0" step="any" placeholder="เช่น 35"><div class="hint" id="itCostConv"></div><div class="hint">อัปเดทอัตโนมัติเมื่อรับเข้าพร้อมราคา</div></div>
         <div class="field"><label>จำนวนที่ควรมีในสต๊อก <span class="hint">(<span id="itTgtU">หน่วยนับ</span>)</span></label><input type="number" id="itTarget" min="0" step="any" value="0"><div class="hint" id="itTgtConv"></div>
           <div class="hint" id="itHint"></div></div>
       </div>
@@ -2386,7 +2386,8 @@
     $("#itCostF").style.display = c.key==="mat" ? "" : "none";
     $("#itPriceF").style.display = c.key==="fg" ? "" : "none";
     $("#itPrice").value = m && Number(m.price)>0 ? Number(m.price) : "";
-    $("#itCost").value = m && avgCost(m) ? Math.round(avgCost(m)*100)/100 : "";
+    itemCtx.baseCost = m && avgCost(m) ? avgCost(m) : 0; itemCtx.baseTarget = m ? (Number(m.target)||0) : 0; itemCtx.costTouched=false; itemCtx.tgTouched=false;
+    $("#itCost").value = m && avgCost(m) ? Math.round(avgCost(m)*(hasAlt(m)?Number(m.altQty):1)*100)/100 : "";
     $("#itName").value = m ? m.name : ""; $("#itUnit").value = m ? (m.unit||"") : "";
     $("#itQty").value = m ? round3(m.qty) : 0; $("#itTarget").value = m ? (hasAlt(m) ? round3((Number(m.target)||0)/Number(m.altQty)) : round3(m.target)) : 0;
     $("#itAltUnit").value = m&&m.altUnit ? m.altUnit : ""; $("#itAltQty").value = m&&Number(m.altQty)>0 ? round3(m.altQty) : ""; $("#itAltBase").value = (m&&m.unit) || ""; setTimeout(itAltPrev,0);
@@ -2399,10 +2400,16 @@
   $("#itRmImg").addEventListener("click",()=>{ itemCtx.img=""; setPrev($("#itPrev"),""); });
   function itAltPrev(){ const u=$("#itUnit").value.trim()||"หน่วยนับ", au=$("#itAltUnit").value.trim(), aq=Number($("#itAltQty").value), q=Number($("#itQty").value)||0;
     $("#itAltBase").value=$("#itUnit").value.trim(); $("#mItem").querySelectorAll(".it-u").forEach(el=>el.textContent=u);
-    const big = au && aq>0, tg=Number($("#itTarget").value)||0; $("#itTgtU").textContent = big ? au : u;
+    const big = au && aq>0, f = big ? aq : 1;
+    if(itemCtx && !itemCtx.costTouched && itemCtx.baseCost) $("#itCost").value = Math.round(itemCtx.baseCost*f*100)/100;
+    if(itemCtx && !itemCtx.tgTouched && itemCtx.baseTarget) $("#itTarget").value = round3(itemCtx.baseTarget/f);
+    const tg=Number($("#itTarget").value)||0; $("#itTgtU").textContent = au || u; $("#itCostU").textContent = au || u;
+    const cv=Number($("#itCost").value)||0; $("#itCostConv") && ($("#itCostConv").textContent = big && cv ? `= ${fmtBaht(cv/aq)} / ${u}` : "");
     $("#itTgtConv").textContent = big ? `= ${fmtNum(round3(tg*aq))} ${u} (กรอกเป็น${au})` : "";
     $("#itAltPrev").textContent = au && aq>0 ? `1 ${au} = ${fmtNum(aq)} ${u} • ${$("#itQtyLabel").textContent} ${fmtNum(q)} ${u} ≈ ${fmtNum(Math.round(q/aq*100)/100)} ${au}` : "ถ้าซื้อหรือขายเป็นหน่วยใหญ่ (เช่น 1 แผง = 30 ฟอง) ให้กรอกหน่วยใหญ่ แล้วตอนรับเข้า/ขายจะเลือกหน่วยได้"; }
-  ["#itUnit","#itAltUnit","#itAltQty","#itQty","#itTarget"].forEach(sel=>$(sel).addEventListener("input",itAltPrev));
+  ["#itUnit","#itAltUnit","#itAltQty","#itQty"].forEach(sel=>$(sel).addEventListener("input",itAltPrev));
+  $("#itCost").addEventListener("input",()=>{ if(itemCtx) itemCtx.costTouched=true; itAltPrev(); });
+  $("#itTarget").addEventListener("input",()=>{ if(itemCtx) itemCtx.tgTouched=true; itAltPrev(); });
   $("#itImg").addEventListener("change",e=>{ const f=e.target.files[0]; if(f) readImage(f, d=>{ itemCtx.img=d; setPrev($("#itPrev"),d); }, ()=>$("#itErr").textContent="อ่านไฟล์รูปไม่ได้"); });
   $("#itForm").addEventListener("submit",async e=>{
     e.preventDefault();
@@ -2424,7 +2431,7 @@
     data.altUnit = altU; data.altQty = altU ? round3(altQ) : 0;
     if(altU && altQ>0) data.target = round3(target*altQ);
     if(c.key==="fg"){ const pv=$("#itPrice").value; if(pv!=="" && (!isFinite(Number(pv))||Number(pv)<0)){ $("#itErr").textContent="ราคาขายต้องเป็นตัวเลขตั้งแต่ 0 ขึ้นไป"; return; } data.price = pv==="" ? 0 : Math.round(Number(pv)*100)/100; }
-    if(c.key==="mat"){ const cv=$("#itCost").value; if(cv!=="" && (!isFinite(Number(cv))||Number(cv)<0)){ $("#itErr").textContent="ราคาต่อหน่วยต้องเป็นตัวเลขตั้งแต่ 0 ขึ้นไป"; return; } data.cost = cv===""?0:round3(cv); const prevShown = prev && avgCost(prev) ? Math.round(avgCost(prev)*100)/100 : ""; if(String(prevShown)!==String(cv)) data.avgCost = data.cost; }
+    if(c.key==="mat"){ const cv=$("#itCost").value; if(cv!=="" && (!isFinite(Number(cv))||Number(cv)<0)){ $("#itErr").textContent="ราคาต่อหน่วยต้องเป็นตัวเลขตั้งแต่ 0 ขึ้นไป"; return; } const cf = altU && altQ>0 ? altQ : 1; data.cost = cv==="" ? 0 : Math.round(Number(cv)/cf*10000)/10000; if(itemCtx.costTouched || !prev) data.avgCost = data.cost; }
     const btn=$("#itSave"); btn.disabled=true;
     const before = prev ? round3(prev.qty) : 0, diff = round3(data.qty - before);
     try{
