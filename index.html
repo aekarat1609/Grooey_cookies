@@ -2062,7 +2062,7 @@
             <td class="center">${chip(m.unit)}</td>
             ${cfg.loc ? `<td class="center">${chip(m.cabinet)}</td><td class="center">${chip(m.shelf)}</td>` : ''}
             <td class="num">${needCell(need(m), m)}</td>
-            ${cfg.key==="mat" ? `<td class="num">${avgCost(m)>0?`${fmtBaht(avgCost(m))} <span class="muted" style="font-size:12px">/ ${esc(m.unit||"")}</span>`:'<span class="muted">-</span>'}</td>` : `<td class="num">${Number(m.price)>0?`<b>${fmtBaht(m.price)}</b>`:'<span class="muted">-</span>'}</td>`}
+            ${cfg.key==="mat" ? `<td class="num">${avgCost(m)>0?`${fmtBaht(avgCost(m)*(hasAlt(m)?Number(m.altQty):1))} <span class="muted" style="font-size:12px">/ ${esc(hasAlt(m)?m.altUnit:(m.unit||""))}</span>`:'<span class="muted">-</span>'}</td>` : `<td class="num">${Number(m.price)>0?`<b>${fmtBaht(m.price)}</b>`:'<span class="muted">-</span>'}</td>`}
             <td class="center">${badge(m)}</td>
             <td class="muted upd">${fmtDate(m.updatedAt)}</td>
             <td><div class="acts">
@@ -2081,7 +2081,7 @@
     qA('[data-add]').addEventListener("click",()=>openItem(mod, null));
     qA('[data-download]').addEventListener("click",()=>{
       const head=["ชื่อสินค้า","จำนวน (หน่วยใหญ่)","หน่วยใหญ่","1 หน่วยใหญ่ = (หน่วยนับ)",cfg.qtyLabel,"หน่วยนับ"].concat(cfg.loc?["สินค้าอยู่ตู้ที่","สินค้าอยู่ชั้นที่"]:[]).concat(["จำนวนที่ควรมีในสต๊อก",cfg.needLabel]).concat(cfg.key==="mat"?["ราคาเฉลี่ยต่อหน่วย (บาท)"]:[]).concat(["สถานะ","เวลาอัปเดทล่าสุด"]);
-      const rows=filteredA().map(m=>[m.name, hasAlt(m)?Math.round((Number(m.qty)||0)/Number(m.altQty)*100)/100:"", m.altUnit||"", hasAlt(m)?round3(m.altQty):"", round3(m.qty), m.unit].concat(cfg.loc?[m.cabinet||"",m.shelf||""]:[]).concat([round3(m.target),need(m)]).concat(cfg.key==="mat"?[Math.round(avgCost(m)*100)/100]:[]).concat([ST[stOf(m)][1],fmtDate(m.updatedAt)]));
+      const rows=filteredA().map(m=>[m.name, hasAlt(m)?Math.round((Number(m.qty)||0)/Number(m.altQty)*100)/100:"", m.altUnit||"", hasAlt(m)?round3(m.altQty):"", round3(m.qty), m.unit].concat(cfg.loc?[m.cabinet||"",m.shelf||""]:[]).concat([round3(m.target),need(m)]).concat(cfg.key==="mat"?[Math.round(avgCost(m)*(hasAlt(m)?Number(m.altQty):1)*100)/100]:[]).concat([ST[stOf(m)][1],fmtDate(m.updatedAt)]));
       downloadCsv(`${cfg.csv}_${todayStr()}.csv`, buildCsv(head, rows));
     });
     qA('[data-body]').addEventListener("click",e=>{
